@@ -5,7 +5,7 @@
 
 Life_Daliy_OS 是一个开放框架。它将每日日记从零散的文字记录升级为分层级的自我认知系统：AI 与你对话式填日记 → 每周模式识别 → 每月趋势追踪 → 按需深度挖掘。
 
-设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://github.com/karpathy/LLM-Wiki)：一个核心协议 + 可插拔分析模块，人人都可以定制自己的版本。
+设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：一个核心协议 + 可插拔分析模块，人人都可以定制自己的版本。
 
 ---
 
