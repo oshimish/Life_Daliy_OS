@@ -21,7 +21,7 @@ git clone https://github.com/your-username/diary-os
 ### 前置条件
 
 - [Obsidian](https://obsidian.md/)（推荐，但不是必须，任何 Markdown 编辑器都可）
-- 一个 AI 客户端（Claude / ChatGPT 等）— 读取 CLAUDE.md 即可接管行为
+- 一个 AI 客户端（Claude / ChatGPT/opencode 等）— 读取 CLAUDE.md 即可接管行为
 
 ### 推荐插件（可视化核心）
 
