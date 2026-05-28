@@ -1,0 +1,11 @@
+{
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "user/raw",
+  "attachmentFolderPath": "assets",
+  "dailyNotes": true,
+  "dailyNoteFolder": "user/raw",
+  "dailyNoteTemplate": "templates/日记模板.md",
+  "templateFolder": "templates"
+}
