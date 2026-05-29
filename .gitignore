@@ -1,0 +1,13 @@
+
+# 系统文件
+.DS_Store
+*.log
+
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/community-plugins.json
+
+# 用户隐私数据
+user/
+.token

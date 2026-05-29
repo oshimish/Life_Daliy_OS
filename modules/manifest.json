@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "enabled": [
+    "心理分析",
+    "战略推演",
+    "闪念孵化",
+    "复利见证"
+  ],
+  "available": {
+    "心理分析": {
+      "version": "1.0",
+      "description": "追踪情绪波动、识别心理模式、记录内心冲突与突破",
+      "output_dir": "user/wiki/心理/"
+    },
+    "战略推演": {
+      "version": "1.0",
+      "description": "结构化记录转型思考、行业观察，连接散落的战略线索",
+      "output_dir": "user/沙盘/"
+    },
+    "闪念孵化": {
+      "version": "1.0",
+      "description": "捕捉一闪而过的灵感，追问深化，追踪其后续演化",
+      "output_dir": "user/wiki/闪念/"
+    },
+    "复利见证": {
+      "version": "1.0",
+      "description": "跨越时间的自我对比，量化成长刻度，生成上帝视角报告",
+      "output_dir": "user/wiki/复利/"
+    },
+    "健康追踪": {
+      "version": "0.5",
+      "description": "记录睡眠、运动、饮食，寻找身心关联模式（开发中）",
+      "output_dir": "user/wiki/健康/"
+    }
+  }
+}
