@@ -1,10 +1,11 @@
-# 🧠 Diary OS
+
+# 🧠 Life_Daliy_OS
 
 **你的日记，进化成操作系统。**
 
-Diary OS 是一个开放框架。它将每日日记从零散的文字记录升级为分层级的自我认知系统：AI 与你对话式填日记 → 每周模式识别 → 每月趋势追踪 → 按需深度挖掘。
+Life_Daliy_OS 是一个开放框架。它将每日日记从零散的文字记录升级为分层级的自我认知系统：AI 与你对话式填日记 → 每周模式识别 → 每月趋势追踪 → 按需深度挖掘。
 
-设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://github.com/karpathy/LLM-Wiki)：一个核心协议 + 可插拔分析模块，人人都可以定制自己的版本。
+设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：一个核心协议 + 可插拔分析模块，人人都可以定制自己的版本。
 
 ---
 
@@ -20,7 +21,7 @@ git clone https://github.com/your-username/diary-os
 ### 前置条件
 
 - [Obsidian](https://obsidian.md/)（推荐，但不是必须，任何 Markdown 编辑器都可）
-- 一个 AI 客户端（Claude / ChatGPT 等）— 读取 CLAUDE.md 即可接管行为
+- 一个 AI 客户端（Claude / ChatGPT/ Opencode 等）— 读取 CLAUDE.md 即可接管行为
 
 ### 推荐插件（可视化核心）
 
@@ -40,12 +41,8 @@ git clone https://github.com/your-username/diary-os
 你：「写日记」
 
 → AI 读取 manifest.json 确认启用模块
-→ AI 读取 人格定义.md 加载人格设定（可自定义）
-→ AI 读取 core/日记格式标准.md 确认字段规范
-→ AI 扫描最近日记，用跟进话题开场
-→ AI 逐项提问，你口述，AI 填充
-→ 写入 user/raw/YYYY-MM-DD.md
-→ 如有模块相关素材，通知你
+→ AI 按日记模板逐项提问（一次一问）
+→ 你口述，AI 填充，写入 user/raw/YYYY-MM-DD.md
 ```
 
 ---
@@ -55,7 +52,6 @@ git clone https://github.com/your-username/diary-os
 ```
 diary-os/
 ├── CLAUDE.md             ← AI 行为协议（框架核心）
-├── 人格定义.md            ← AI 人格设定（写日记时加载，可自定义）
 ├── core/                 ← 引擎标准（接口契约）
 │   ├── 日记格式标准.md
 │   ├── 工作流协议.md
@@ -114,10 +110,7 @@ diary-os/
 # 关闭不需要的模块
 编辑 modules/manifest.json → enabled 数组
 
-# 调整 AI 人格（对话风格 + 提问节奏）
-编辑 人格定义.md
-
-# 修改追问话术
+# 修改追问风格
 编辑 modules/XXX/prompts/追问话术.md
 
 # 创建新模块
