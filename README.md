@@ -3,7 +3,7 @@
 
 **你的日记，进化成操作系统。**
 
-Life_Daliy_OS 是一个开放框架。它将每日日记从零散的文字记录升级为分层级的自我认知系统：AI 与你对话式填日记 → 每周模式识别 → 每月趋势追踪 → 按需深度挖掘。
+Life_Daliy_OS 是一个开放框架。它将每日日记从零散的文字记录升级为分层级的自我认知系统：AI 与你对话式填日记 → 每周模式识别 + 闪念聚合 → 每月趋势追踪 → 按需深度挖掘。
 
 设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：一个核心协议 + 可插拔分析模块，人人都可以定制自己的版本。
 
@@ -32,6 +32,7 @@ git clone https://github.com/iddingszhz/Life_Daliy_OS
 | **Dataview** | 动态查询日记数据，自动生成统计表格 | ✅ 必须 |
 | **Charts** (by Tim Peters) | Dataview 数据渲染为柱状图/折线图/饼图 | ⭐ 强烈推荐 |
 | **Calendar** | 日历视图，一眼看出哪天写了日记 | 👍 推荐 |
+| **Excalidraw** | 闪念主题图谱可视化 | 👍 推荐 |
 
 安装后只需把 `templates/仪表盘模板.md` 复制到 `user/wiki/index.md`，即可拥有实时更新的仪表盘。
 
@@ -40,7 +41,7 @@ git clone https://github.com/iddingszhz/Life_Daliy_OS
 ```
 你：「写日记」
 
-→ AI 读取 manifest.json 确认启用模块
+→ AI 读取 人格定义.md + manifest.json
 → AI 按日记模板逐项提问（一次一问）
 → 你口述，AI 填充，写入 user/raw/YYYY-MM-DD.md
 ```
@@ -52,15 +53,14 @@ git clone https://github.com/iddingszhz/Life_Daliy_OS
 ```
 Life_Daliy_OS/
 ├── CLAUDE.md                  ← AI 行为协议（框架核心）
-├── 人格定义.md                ← AI 人格设定（独立可调）
+├── 人格定义.md                ← AI 人格设定（覆盖语气/追问风格/共情边界）
 ├── core/                      ← 引擎标准（接口契约）
-│   ├── 日记格式标准.md
-│   ├── 工作流协议.md
-│   ├── 模块开发指南.md
-│   └── 人格定义.md
+│   ├── 日记格式标准.md         ← YAML frontmatter + 章节结构
+│   ├── 工作流协议.md           ← 各流程的触发条件与执行步骤
+│   └── 模块开发指南.md
 ├── modules/                   ← 可插拔分析模块
 │   ├── manifest.json          ← 全局开关
-│   ├── 心理分析/               ← 情绪追踪 + 模式识别
+│   ├── 心理分析/               ← 情绪轨迹 + 心理模式识别
 │   │   ├── module.md
 │   │   ├── prompts/
 │   │   └── templates/
@@ -68,29 +68,30 @@ Life_Daliy_OS/
 │   │   ├── module.md
 │   │   ├── prompts/
 │   │   └── templates/
-│   ├── 闪念孵化/               ← 灵感捕捉 + 深化
+│   ├── 闪念孵化/               ← 灵感捕捉 → 聚合 → 生命周期管理
 │   │   ├── module.md
 │   │   ├── prompts/
 │   │   └── templates/
-│   ├── 复利见证/               ← 跨时间成长对比
-│   │   ├── module.md
-│   │   ├── prompts/
-│   │   └── templates/
-│   └── 健康追踪                ← (v0.5 开发中) 睡眠/运动/饮食
+│   └── 复利见证/               ← 跨时间成长对比
+│       ├── module.md
+│       ├── prompts/
+│       └── templates/
 ├── templates/                 ← 初始化模板
 │   ├── 日记模板.md
 │   ├── 创建新模块.md
 │   └── 仪表盘模板.md
 ├── user/                      ← 你的数据（.gitignore）
+│   ├── config/                ← 用户自定义配置（搜索源等）
 │   ├── raw/                   ← 日记原文
 │   ├── wiki/                  ← 分析输出
-│   │   ├── weekly/
+│   │   ├── weekly/            ← 周报（含闪念聚合）
 │   │   ├── monthly/
 │   │   ├── syntheses/
 │   │   ├── entities/
-│   │   ├── 心理/               ← 心理分析输出
-│   │   ├── 闪念/               ← 闪念孵化输出
-│   │   └── 复利/               ← 复利见证输出
+│   │   ├── excalidraw/        ← 主题图谱 Excalidraw 文件
+│   │   ├── 心理/
+│   │   ├── 闪念/
+│   │   └── 复利/
 │   └── 沙盘/                  ← 战略推演输出
 └── .obsidian/                 ← Obsidian 配置（可选）
 ```
@@ -102,10 +103,36 @@ Life_Daliy_OS/
 | 层级 | 目录 | 粒度 | AI 做的事 |
 |------|------|------|-----------|
 | **L0 原始层** | `user/raw/` | 每天 | 你口述，AI 结构化填充 |
-| **L1 周模式** | `user/wiki/weekly/` | 每周 | 扫描模式、情绪分布 |
+| **L1 周模式** | `user/wiki/weekly/` | 每周 | 模式识别 + 闪念聚合（主题聚类/碰撞/孵化/生命周期/图谱）|
 | **L2 月趋势** | `user/wiki/monthly/` | 每月 | 趋势追踪、缓慢演变 |
-| **L3 综合层** | `user/wiki/syntheses/` | 按需 | 跨时段深度挖掘 |
+| **L3 综合层** | `user/wiki/syntheses/` | 按需 | 跨时段深度挖掘（含搜索增强）|
 | **L4 概念层** | `user/wiki/entities/` | 持续 | 反复出现的主题积累 |
+
+---
+
+## AI 三大原则
+
+| 原则 | 内容 | 触发时机 |
+|------|------|----------|
+| **先读 manifest** | 读取 modules/manifest.json 确认启用模块 | 每次 session 启动 |
+| **加载人格定义** | 读取 人格定义.md 加载语气/追问风格 | 写日记前 |
+| **遇缺口自动搜索** | 调用 multi-search-engine 多源搜索对比 | 分析涉及方法论/方案时 |
+
+---
+
+## 闪念聚合 — 核心升级
+
+闪念不再只是清单，而是完整的生命周期：
+
+| 阶段 | 触发条件 | 输出 |
+|------|----------|------|
+| 收集 | 用户写日记 | 闪念清单 |
+| 主题聚类 | 周报阶段 | 按意图分组，标记反复主题 |
+| 碰撞时刻 | 周报阶段 | 矛盾/互补点 → 交叉思考 |
+| 自动孵化触发器 | 同一主题 ≥3 次 | auto-flag「值得孵化」|
+| 生命周期管理 | 30天未深化→降级 / 90天未出现→归档 |
+| 主题图谱 | 周报阶段 | Excalidraw / Mermaid 关系图 |
+| 搜索增强 | 涉及方法论类需求 | 多源搜索聚合，标注来源 |
 
 ---
 
@@ -133,11 +160,11 @@ Life_Daliy_OS/
 ```
 user/raw/ → 心理分析 → user/wiki/心理/
           → 战略推演 → user/沙盘/
-          → 闪念孵化 → user/wiki/闪念/
+          → 闪念孵化 → 周报闪念聚合 + 主题图谱
           → 复利见证 → user/wiki/复利/
 ```
 
-模块内部结构一致：`module.md` 定义模块行为，`prompts/` 存放追问话术，`templates/` 存放输出模板。
+模块内部结构一致：`module.md` 定义行为，`prompts/` 存放追问话术，`templates/` 存放输出模板。
 
 ---
 
@@ -149,6 +176,9 @@ user/raw/ → 心理分析 → user/wiki/心理/
 
 # 修改追问风格
 编辑 modules/XXX/prompts/追问话术.md
+
+# 配置搜索源
+编辑 user/config/搜索源.md
 
 # 创建新模块
 参考 templates/创建新模块.md

@@ -7,6 +7,7 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/community-plugins.json
+.obsidian/plugins/
 
 # 用户数据 — 永不上传个人日记/分析
 user/
