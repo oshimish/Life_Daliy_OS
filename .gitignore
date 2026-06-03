@@ -17,3 +17,6 @@ user/
 *.token
 .env
 .env.*
+
+# 口播稿 — 不上传
+口播稿-*.md
