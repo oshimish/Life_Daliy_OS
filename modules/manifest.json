@@ -4,7 +4,9 @@
     "心理分析",
     "战略推演",
     "闪念孵化",
-    "复利见证"
+    "复利见证",
+    "极简主义",
+    "延迟满足"
   ],
   "available": {
     "心理分析": {
@@ -31,6 +33,22 @@
       "version": "0.5",
       "description": "记录睡眠、运动、饮食，寻找身心关联模式（开发中）",
       "output_dir": "user/wiki/健康/"
+    },
+    "极简主义": {
+      "name": "极简主义",
+      "type": "knowledge-source",
+      "version": "1.0.0",
+      "description": "《极简主义》知识源——五大价值（健康、人际关系、热情、成长、奉献）",
+      "output_dir": "user/wiki/极简主义/",
+      "enabled": true
+    },
+    "延迟满足": {
+      "name": "延迟满足",
+      "type": "knowledge-source",
+      "version": "1.0.0",
+      "description": "《延迟满足》知识源——自控力双系统理论与冷却现在/加热未来策略",
+      "output_dir": "user/wiki/延迟满足/",
+      "enabled": true
     }
   }
 }
