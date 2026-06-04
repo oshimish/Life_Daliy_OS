@@ -30,7 +30,7 @@ diary-os 是一个开放框架的日记操作系统。本文件是 AI 的唯一�
 每次 session 启动时，第一步永远是读取：
 
 ```
-diary-os/modules/manifest.json
+modules/manifest.json
 ```
 
 理解当前哪些模块被启用，据此调整你的行为。**manifest 是唯一的行为开关。**
@@ -42,7 +42,7 @@ diary-os/modules/manifest.json
 用户触发写日记需求时，在步骤 0 先读取：
 
 ```
-diary-os/core/人格定义.md
+core/人格定义.md
 ```
 
 人格定义覆盖语气、追问深度、共情边界等行为层。**它与 manifest.json 互补——manifest 管功能，人格定义管态度。**
@@ -65,7 +65,7 @@ diary-os/core/人格定义.md
 ## 目录架构
 
 ```
-diary-os/
+（根目录）
 ├── CLAUDE.md                  ← 本协议
 ├── core/                      ← 引擎规范（协议层，不应被修改）
 │   ├── 日记格式标准.md

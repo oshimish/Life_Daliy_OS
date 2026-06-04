@@ -23,3 +23,7 @@ user/
 
 # 口播稿 — 不上传
 口播稿-*.md
+
+# 封面渲染工具（本地 Playwright 依赖，不上传）
+capture-cover.mjs
+cover-video.html

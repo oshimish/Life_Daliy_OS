@@ -23,11 +23,12 @@ trigger_fields: []
 ### 执行流程
 
 ```
+Step 0: 读取 modules/复利见证/templates/复利报告模板.md 获取排版结构
 Step 1: 确定对比时间范围
 Step 2: 读取该范围内的全部 raw/ 日记
 Step 3: 读取同期的 weekly/ 和 monthly/ 报告
 Step 4: 读取 entities/ 中的历史自画像
-Step 5: 生成对比维度分析
+Step 5: 按模板结构填充数据生成报告
 ```
 
 ### 对比维度
