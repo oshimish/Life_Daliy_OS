@@ -7,7 +7,10 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/community-plugins.json
-.obsidian/plugins/
+.obsidian/plugins/*
+!.obsidian/plugins/dataview/
+!.obsidian/plugins/obsidian-charts/
+!.obsidian/plugins/terminal/
 
 # 用户数据 — 永不上传个人日记/分析
 user/
