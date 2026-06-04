@@ -38,7 +38,7 @@ git clone https://github.com/iddingszhz/Life_Daliy_OS
 ### 前置条件
 
 - [Obsidian](https://obsidian.md/)（推荐，但不是必须，任何 Markdown 编辑器都可）
-- 一个 AI 客户端（Claude / ChatGPT / Opencode 等）— 读取 CLAUDE.md 即可接管行为
+- 一个 AI 客户端（Claude / ChatGPT / [Opencode](https://github.com/anomalyco/opencode) 等）— 读取 CLAUDE.md 即可接管行为
 
 ### 推荐插件
 
