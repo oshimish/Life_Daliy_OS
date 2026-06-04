@@ -6,6 +6,7 @@ Life_Daliy_OS 是一个开放框架的日记操作系统。它将每日日记从
 
 设计哲学来自 [Karpathy 的 LLM Wiki 架构](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：一个核心协议 + 可插拔分析模块 + 外置知识源（Skill），人人都可以定制自己的版本。
 
+
 ---
 
 ## 扩展方式总览
@@ -176,21 +177,26 @@ Life_Daliy_OS/
 
 知识源是独立于框架的**外置插件**，通过 Opencode Skill 安装，自动注入模块和概念实体。你可以像安装 App 一样，按需选择想要的知识体系。
 
-### 已发布的知识源
+所有 Skill 托管在独立仓库：[github.com/iddingszhz/daily-os-skills](https://github.com/iddingszhz/daily-os-skills)
+
+### 当前可用
 
 | Skill | 来源 | 核心内容 |
 |-------|------|----------|
 | **delay-gratification** | 《延迟满足》沃尔特·米歇尔 | 双系统理论、如果—就计划、心理距离、自我疏离等 |
 | **minimalism-book** | 《极简主义》米尔本 & 尼科迪默斯 | 五大价值、锚、打包派对、简单成功方程等 |
 
+完整列表见 [daily-os-skills 仓库](https://github.com/iddingszhz/daily-os-skills)。
+
 ### 安装方法
 
 ```bash
-# Opencode 内建安装
-opencode install <skill-name>
+# 从 daily-os-skills 仓库下载
+git clone https://github.com/iddingszhz/daily-os-skills.git
+cp -r daily-os-skills/<skill-name>.skill ~/.config/opencode/skills/
 
-# 或手动下载到 skills 目录
-git clone <skill-repo> ~/.config/opencode/skills/<skill-name>/
+# 或 Opencode 内建安装（若已发布到注册中心）
+opencode install <skill-name>
 ```
 
 ### 安装效果
@@ -207,7 +213,7 @@ Skill 安装后自动执行：
 
 ### 自制知识源
 
-参考 `templates/创建新模块.md` 和 `core/模块开发指南.md`，任何人都可以打包自己的知识源 Skill 并发布。
+参考 `templates/创建新模块.md` 和 `core/模块开发指南.md`，任何人都可以打包自己的知识源 Skill 并发布到 [daily-os-skills](https://github.com/iddingszhz/daily-os-skills)。
 
 ---
 
