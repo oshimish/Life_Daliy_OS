@@ -6,7 +6,9 @@
     "闪念孵化",
     "复利见证",
     "极简主义",
-    "延迟满足"
+    "延迟满足",
+    "钝感力",
+    "个人画像"
   ],
   "available": {
     "心理分析": {
@@ -48,6 +50,22 @@
       "version": "1.0.0",
       "description": "《延迟满足》知识源——自控力双系统理论与冷却现在/加热未来策略",
       "output_dir": "user/wiki/延迟满足/",
+      "enabled": true
+    },
+    "钝感力": {
+      "name": "钝感力",
+      "type": "knowledge-source",
+      "version": "1.0.0",
+      "description": "《钝感力》知识源——迟钝的力量，不为琐事动摇的生存智慧",
+      "output_dir": "user/wiki/钝感力/",
+      "enabled": true
+    },
+    "个人画像": {
+      "name": "个人画像",
+      "type": "synthesis",
+      "version": "1.0.0",
+      "description": "基于全量日记数据（raw + wiki + entities + 沙盘 + 知识源）构建个人核心画像，识别身份、心理模式、关系景观、工作系统与核心张力，支持增量更新",
+      "output_dir": "user/wiki/entities/",
       "enabled": true
     }
   }
